@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seoul Sidewalks Viewer</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="stage"></div>
+
+<aside id="panel">
+  <header>
+    <h1>Seoul sidewalks</h1>
+    <p class="sub" id="sub">Areas A and C. 3D point clouds from walking videos.</p>
+  </header>
+
+  <section>
+    <h2>Go to</h2>
+    <select id="goto" aria-label="Go to a walk"><option value="">Everything</option></select>
+  </section>
+
+  <section>
+    <details id="walksBox"><summary><h2>Walks</h2> <span id="walksCount"></span></summary>
+      <div class="note" style="margin-left:0">Untick a walk to hide it. Where two walks recorded the same street they may lie a little apart.</div>
+      <div id="walks"></div>
+    </details>
+  </section>
+
+  <section>
+    <h2>Colour by</h2>
+    <label class="row"><input type="radio" name="mode" value="0" checked> Photo colours</label>
+    <label class="row"><input type="radio" name="mode" value="1"> Cross slope</label>
+    <label class="row"><input type="radio" name="mode" value="2"> Running grade</label>
+    <label class="row"><input type="radio" name="mode" value="6"> Clear width</label>
+    <div id="s3modes" hidden>
+    <h3 class="minor">Labels from the photos (SAM 3)</h3>
+    <label class="row"><input type="radio" name="mode" value="3"> Sidewalk zones</label>
+    <label class="row"><input type="radio" name="mode" value="4"> What narrows the path</label>
+    <label class="row"><input type="radio" name="mode" value="5"> Tactile paving</label>
+    </div>
+    <div id="legend"></div>
+  </section>
+
+  <section>
+    <h2>Show</h2>
+    <label class="row"><input type="checkbox" id="obst"> <i class="sw" style="background:#C8377E"></i> Obstacles (0.15–2.2 m high)</label>
+    <label class="row"><input type="checkbox" id="kerb"> <i class="sw" style="background:#E07B39"></i> Kerbs and steps (6–30 cm)</label>
+    <label class="row"><input type="checkbox" id="tact"> <i class="sw" style="background:#F2C200"></i> Tactile paving, yellow markings</label>
+    <label class="row"><input type="checkbox" id="lab"> <i class="sw split"></i> Found in the photos</label>
+    <div class="note" id="labLegend"></div>
+    <label class="row"><input type="checkbox" id="sec" checked> <i class="sw" style="background:#D9534F"></i> 5 m checks along the walk</label>
+    <div class="note" id="secLegend"></div>
+    <label class="row"><input type="checkbox" id="blind"> <i class="sw" style="background:#35D0E6"></i> Blind spots: sidewalk not seen</label>
+    <div class="note" id="blindLegend"></div>
+    <label class="row"><input type="checkbox" id="above" checked> <i class="sw" style="background:#9aa3ad"></i> Buildings, trees, cars</label>
+    <label class="row"><input type="checkbox" id="osm" checked> <i class="sw" style="background:#2c3139;border:1px solid #4b535f"></i> Map: buildings and streets</label>
+    <label class="row"><input type="checkbox" id="bld" checked> <i class="sw" style="background:#4b535f"></i> Map: buildings in 3D</label>
+    <div class="note" id="bldLegend"></div>
+    <label class="row"><input type="checkbox" id="marks"> <i class="sw" style="background:#F28E2B"></i> Map: Seoul's road marks (crosswalks, lines)</label>
+    <div class="note" id="marksLegend"></div>
+  </section>
+
+  <section class="help">
+    <p>Drag to move. Right-drag or two fingers to turn. Scroll or pinch to zoom. Click the ground for its values.</p>
+    <p><button id="reset">Reset view</button> <button id="top">View from above</button> <button id="link">Link to this view</button></p>
+  </section>
+</aside>
+
+<button id="panelToggle" aria-controls="panel">Layers</button>
+<div id="compass" title="North"><span>N</span></div>
+<div id="info" hidden></div>
+<div id="status">Loading</div>
+<div id="attrib">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>; road marks: <a href="https://data.seoul.go.kr/dataList/OA-15554/S/1/datasetView.do" target="_blank" rel="noopener">Seoul Open Data Plaza</a></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
